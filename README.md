@@ -1,143 +1,72 @@
-# Local AI Document Assistant
+# Локальный ИИ-ассистент для документов
 
-A local AI-powered assistant for working with documents and text-based information. The application allows users to upload documents, analyze their contents, find relevant information, and receive concise answers to questions using locally hosted language models.
+Приложение позволяет загружать PDF, DOCX, TXT и Markdown, индексировать их локально и задавать вопросы по содержимому.
 
-The project is built with Python, Ollama, ChromaDB, and Streamlit. Its main advantage is that user documents are processed locally without sending them to external cloud-based AI services.
+## Требования
 
-## Features
+- Windows, macOS или Linux
+- Python 3.10+
+- Ollama: https://ollama.com/
 
-- Upload documents in PDF, DOCX, TXT, and Markdown formats.
-- Automatically extract text from uploaded files.
-- Split documents into smaller text segments (chunking).
-- Create a local vector knowledge base.
-- Perform semantic searches across document contents.
-- Generate natural language responses using a local LLM.
-- Customize system prompts and model context.
-- Work with multiple documents simultaneously.
-- Store indexes and processed data locally.
+## Установка
 
-## Project Architecture
-
-The application is built using the RAG (Retrieval-Augmented Generation) architecture.
-
-### Main Workflow
-
-1. The user uploads a document through the web interface.
-2. The system extracts text from the file.
-3. The extracted text is split into individual chunks.
-4. Text embeddings are generated using an embedding model.
-5. The chunks are stored in a local ChromaDB database.
-6. When a question is submitted, a semantic search is performed.
-7. The retrieved information is passed to a local language model through the Ollama API.
-8. The model generates an answer based on the retrieved context.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Core application logic |
-| Ollama | Running local language models |
-| Qwen 2.5 | Answer generation |
-| Nomic Embed Text | Generating text embeddings |
-| ChromaDB | Local vector database |
-| Streamlit | User interface |
-| PyPDF | PDF document processing |
-| python-docx | DOCX document processing |
-| Requests | Communication with the Ollama API |
-
-## Project Structure
-
-```text
-local-ai-document-assistant/
-│
-├── app.py                  # User interface
-├── assistant.py            # Core AI assistant logic
-├── requirements.txt        # Project dependencies
-├── README.md               # Documentation
-│
-└── data/
-    └── chroma/             # Local vector database
-```
-
-## Installation and Setup
-
-### 1. Install Ollama
-
-Download Ollama from the official website:
-
-https://ollama.com/
-
-### 2. Download the Models
+1. Установите Ollama.
+2. Откройте терминал и загрузите модели:
 
 ```bash
 ollama pull qwen2.5:7b
 ollama pull nomic-embed-text
 ```
 
-### 3. Clone the Repository
+3. Создайте виртуальное окружение и установите зависимости:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/local-ai-document-assistant.git
-
-cd local-ai-document-assistant
+python -m venv .venv
 ```
 
-### 4. Create a Virtual Environment
+Windows:
 
 ```bash
-python -m venv venv
+.venv\Scripts\activate
 ```
 
-**Windows:**
+macOS/Linux:
 
 ```bash
-venv\Scripts\activate
+source .venv/bin/activate
 ```
 
-**Linux / macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-### 5. Install Dependencies
+Затем:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Application
+## Запуск
+
+Убедитесь, что Ollama запущена, затем выполните:
 
 ```bash
 streamlit run app.py
 ```
 
-After launching, the application will be available through a local Streamlit web interface.
+Приложение откроется в браузере по локальному адресу, который покажет Streamlit.
 
-## Security and Privacy
+## Структура
 
-The project is designed to process user information locally.
+- `app.py` — интерфейс приложения
+- `assistant.py` — извлечение текста, индексация, поиск и запросы к Ollama
+- `data/chroma/` — локальное хранилище векторного индекса
 
-- Documents are stored on the local computer.
-- The vector database is stored locally.
-- Requests to the language model are handled through the local Ollama API.
-- Sending documents to third-party cloud-based AI services is not part of the application.
+## Приватность
 
-For complete isolation, additional network access restrictions should be configured, and the settings of the software being used should be reviewed.
+Запросы к моделям направляются на локальный Ollama API (`localhost:11434`).
+Документы и индекс сохраняются локально. Само приложение не отправляет документы во внешние облачные ИИ-сервисы.
+При этом для строгой изоляции компьютера от сети нужно отдельно настроить сетевые ограничения и проверить поведение установленного ПО.
 
-## Current Limitations
+## Ограничения MVP
 
-- Text extraction is supported for PDFs containing a text layer. OCR for scanned documents has not yet been implemented.
-- Answer quality depends on the selected language model.
-- Processing large documents requires additional computing resources.
-- User authentication and access control are not currently implemented.
-
-## Future Improvements
-
-- [ ] Add OCR support for scanned PDF documents.
-- [ ] Implement AI conversation history.
-- [ ] Add document comparison functionality.
-- [ ] Export analysis results to DOCX and PDF.
-- [ ] Improve the application interface.
-- [ ] Support additional local language models.
-- [ ] Optimize
+- PDF со сканами без текстового слоя потребуют OCR.
+- Ответы зависят от качества выбранной модели и извлечённого текста.
+- Для больших документов может потребоваться увеличить ресурсы компьютера и оптимизировать индексацию.
+- В MVP нет авторизации и разграничения доступа: используйте приложение на доверенном компьютере.
